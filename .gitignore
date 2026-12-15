@@ -1,0 +1,5 @@
+# Never commit Home Assistant secrets or local overrides
+secrets.yaml
+*.local.yaml
+.storage/
+.DS_Store
