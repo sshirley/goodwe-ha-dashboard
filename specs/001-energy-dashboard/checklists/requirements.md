@@ -36,5 +36,5 @@
   implementation choice. Card and helper choices are kept out of the spec and listed in
   reference.md as input to `/speckit-plan`.
 - Requirement IDs were renumbered from the original requirements doc: the SEMS+ history
-  import (old FR-17) is dropped as it needs the cloud; FR-017 to FR-020 are new setup
-  requirements for a public, portable release.
+  import (old FR-17) is dropped as it needs the cloud; FR-017 to FR-021 are new setup
+  requirements for a public, portable release that adapts to each user's hardware.

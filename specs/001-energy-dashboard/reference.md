@@ -5,7 +5,11 @@ walking through the SEMS+ web portal and comparing it with the entities of Home 
 GoodWe integration. SEMS+ was used only to decide what to show and to check the local numbers;
 the dashboard never reads from it.
 
-## Reference system
+## Test system (example only)
+
+This is the maintainer's system, used to collect the evidence below. The dashboard does not
+assume any of it: component counts and sizes are detected from each user's own live data
+(spec FR-019, FR-021).
 
 | Component | Model | Notes |
 |-----------|-------|-------|
@@ -63,9 +67,11 @@ Conclusions:
 - Sign conventions on this system: grid power negative = importing; battery power positive =
   discharging. Evidence: `house_consumption` = PV + `battery_power` − `active_power` only holds
   with those signs.
-- HA sees the battery as one bank; per-rack data is cloud-only.
-- HA reports PV1–PV4; only PV1 and PV2 are wired here. PV5–16, MPPT5–8 and Meter 2 entities
-  are empty and can be disabled.
+- HA sees the battery as one bank whatever the number of modules; per-module data is
+  cloud-only.
+- HA creates entities for PV1–PV16 whatever is wired; on this system only PV1 and PV2 carry
+  power. Which strings are in use therefore has to be detected from live values, not from
+  which entities exist.
 
 SEMS+ derived figures, for comparison: generation value = PV kWh × export rate; export
 earnings = meter export kWh × export rate; CO₂ 0.997 kg, coal 0.404 kg and 0.045 trees per PV
@@ -97,7 +103,7 @@ Partial = only some of it exists locally.
 | Tariff bands | Derived | Time-based price sensors from the tariff |
 | Peaks | Derived | Daily max/min statistics |
 | Inverter AC and backup | Direct | `on_grid_l1_*`, `back_up_l1_*` |
-| PV strings | Direct | `pv1_*` … `pv4_*` voltage, current, power |
+| PV strings | Direct | `pv1_*` … `pv16_*` voltage, current, power; shown only when in use |
 | Temperatures | Direct | `inverter_temperature_air`, `_module`, `_radiator` |
 | Battery health | Direct | `battery_state_of_health`, `battery_voltage`, `battery_*_cell_*`, `battery_charge_limit`, `battery_discharge_limit` |
 | Faults | Partial | `errors`, `warning_code`, `battery_error`, `battery_warning`, `diag_status` |

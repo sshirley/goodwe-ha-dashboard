@@ -1,6 +1,6 @@
 # GoodWe HA Dashboard
 
-A Home Assistant dashboard for GoodWe hybrid inverters with a battery. It gives you the same
+A Home Assistant dashboard for GoodWe hybrid inverters. It gives you the same
 at-a-glance and historical view as the GoodWe SEMS+ app (live energy flow, daily to yearly
 totals, the day's power curve, savings and device health) using only Home Assistant's local
 GoodWe integration. No cloud account, no internet needed.
@@ -12,7 +12,8 @@ GoodWe integration. No cloud account, no internet needed.
 ## Principles
 
 - **Local only.** Reads from the GoodWe integration on your network; never from SEMS+.
-- **Works on your system.** You map your own GoodWe entities and tariff in one place.
+- **Works on your system.** It shows only the hardware you have (batteries, PV strings and so
+  on) and picks up upgrades automatically. You map your entities and tariff in one place.
 - **Plain YAML.** Everything is in this repo and installs on Home Assistant OS.
 
 See the [constitution](.specify/memory/constitution.md) for the full set.
@@ -21,7 +22,7 @@ See the [constitution](.specify/memory/constitution.md) for the full set.
 
 - Home Assistant 2026.1 or later (Home Assistant OS recommended)
 - The core [GoodWe integration](https://www.home-assistant.io/integrations/goodwe/) set up for
-  an ET/EH-family hybrid inverter with battery and GoodWe meter
+  an ET/EH-family hybrid inverter and GoodWe meter
 
 ## Development
 

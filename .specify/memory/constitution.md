@@ -15,7 +15,10 @@ is down. SEMS+ is a design reference for what to show, never a data source.
 Nothing specific to one installation may be hardcoded: no entity IDs that only exist on the
 maintainer's system, no serial numbers, station names, locations, credentials, or tariffs.
 Each user maps their own GoodWe entities and enters their own tariff in one documented
-place; every card reads from that mapping. Personal data, screenshots containing identifiers,
+place; every card reads from that mapping. The dashboard MUST adapt to the hardware each
+user has: it shows only the components the integration reports as present (batteries, PV
+strings, backup output, meter) and picks up hardware changes without reconfiguration.
+Component counts and sizes are never hardcoded or asked for. Personal data, screenshots containing identifiers,
 and `secrets.yaml` MUST never be committed.
 
 ### III. Configuration as Code
@@ -47,7 +50,7 @@ a separate view restricted to administrators, and every change asks for confirma
 ## Scope and Compatibility
 
 - Target: GoodWe hybrid inverters supported by Home Assistant's core GoodWe integration
-  (ET/EH family and similar), with a battery and a grid meter. Other GoodWe families are
+  (ET/EH family and similar) with a grid meter, with or without a battery. Other GoodWe families are
   welcome where they expose the same entities; missing optional entities hide their cards
   rather than break the view.
 - Home Assistant 2026.1 or later; Home Assistant OS is the primary install type.
@@ -73,4 +76,4 @@ a principle, MINOR for a new principle or section, PATCH for wording), and updat
 plan that the change affects. Reviews check new work against these principles; any deviation
 MUST be justified in the plan's Complexity Tracking table.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15
+**Version**: 1.1.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-16

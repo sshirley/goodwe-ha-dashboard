@@ -24,7 +24,11 @@ device health), not a pixel copy and never a data source. The dashboard has five
 | Devices | Inverter and battery health, faults | FR-013 to FR-015 |
 | Controls | Inverter settings, admin only | FR-016 |
 
-Setup requirements (FR-017 to FR-020) apply to all views. Evidence gathered on the reference
+The dashboard adapts to the hardware each user has. It never assumes a number of batteries,
+PV strings or other components: it shows what the GoodWe integration reports at that moment,
+so a system with one battery and one string looks right, and an upgrade appears on its own.
+
+Setup requirements (FR-017 to FR-021) apply to all views. Evidence gathered on the reference
 system (SEMS+ inventory, reconciliation of SEMS+ against local values, widget-to-entity mapping)
 is in [reference.md](reference.md).
 
@@ -153,8 +157,8 @@ Home Assistant's own entity list.
 
 **Acceptance Scenarios**:
 
-1. **Given** only PV1 and PV2 are wired, **When** I open Devices, **Then** only those strings
-   are shown.
+1. **Given** only PV1 is wired, **When** I open Devices, **Then** only that string is shown,
+   without the user having said how many strings they have.
 2. **Given** a non-zero warning code, **When** I open Devices, **Then** I see its meaning as
    text and when it last changed.
 
@@ -201,6 +205,10 @@ names, follow the README from scratch and confirm every Must view shows correct 
    works.
 3. **Given** I upgrade to a new release, **When** I follow the upgrade steps, **Then** my entity
    mapping and tariff are kept.
+4. **Given** my system has no battery, **When** I open the dashboard, **Then** battery nodes,
+   totals and cards are hidden and everything else works.
+5. **Given** I later wire a second PV string or add battery capacity, **When** the integration
+   starts reporting it, **Then** the dashboard shows it without me changing any configuration.
 
 ---
 
@@ -222,6 +230,10 @@ stated formula.
 
 ### Edge Cases
 
+- The user adds hardware (a PV string, more battery modules, a battery where there was none):
+  it appears automatically; period totals before the change are unaffected.
+- The user removes or disconnects hardware: its cards disappear once it stops reporting,
+  while its past history stays available.
 - The inverter is unreachable (night-time sleep on some models, network loss, restart): views
   show the last known values with their age, and period totals do not double-count when it
   comes back.
@@ -295,8 +307,15 @@ stated formula.
 - **FR-018** (Must): Let the user define their tariff once (time-of-use import bands that may
   cross midnight, and an export rate, in their currency); it drives money figures and tariff
   bands.
-- **FR-019** (Must): Hide cards whose input entities are not mapped or not available, without
-  breaking the rest of the view.
+- **FR-019** (Must): Detect from the integration's live data which components the system has
+  (battery, each PV string, backup output, grid meter) and show only those. Cards for
+  components that are absent, unmapped or not reporting are hidden without breaking the rest
+  of the view.
+- **FR-021** (Must): Re-evaluate the detected components continuously, so a hardware change
+  (adding a PV string or battery capacity, or removing a component) is reflected without
+  reconfiguring or reinstalling. The user never enters, and the project never hardcodes,
+  component counts or sizes; battery capacity, state of charge and health come from what the
+  inverter reports.
 - **FR-020** (Must): Provide README install and upgrade steps for Home Assistant OS, including
   the recommended GoodWe integration polling interval and which unused entities to disable.
 
@@ -320,7 +339,9 @@ stated formula.
 
 - **Entity mapping**: the user's GoodWe entity for each dashboard input (live powers, state of
   charge, energy counters, status and code sensors, controls), plus options such as the
-  battery sign convention and which PV strings are wired.
+  battery sign convention. It names entities; it does not describe hardware.
+- **Detected components**: which of battery, PV strings, backup output and meter are present
+  and reporting right now, derived from live data rather than configuration.
 - **Tariff**: import price bands by time of day, export rate, currency; may change over time.
 - **Period**: Day, Week, Month, Year or All, plus a selected date.
 - **Energy totals**: generation, import, export, consumption, charge, discharge per period.
@@ -342,6 +363,9 @@ stated formula.
 - **SC-005**: With the internet disconnected, all views still load and update.
 - **SC-006**: A second installation with different entity names works by changing only the
   single mapping place.
+- **SC-007**: On a system with one PV string and one battery, no card for a missing string or
+  component is shown; after a string is wired, it appears within one day of producing power
+  with no configuration change.
 
 ## Out of Scope
 
@@ -352,8 +376,10 @@ stated formula.
 - A copy of the SEMS+ 3D house; a clear 2D flow meets FR-001.
 - SEMS+ scenes, multi-station comparison, reports and firmware management.
 - Writing time-of-use schedules or work-mode groups to the inverter.
-- Inverters without a battery, and three-phase systems, are not targeted in this feature; they
-  are welcome later where the same entities exist.
+- Three-phase systems are not targeted in this feature; they are welcome later where the same
+  entities exist.
+- Per-module battery detail: the local integration reports the battery as one bank, however
+  many modules are installed, so the dashboard shows one battery with its total figures.
 
 ## Assumptions
 
